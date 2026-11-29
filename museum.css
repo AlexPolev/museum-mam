@@ -326,3 +326,47 @@ body { background: radial-gradient(ellipse at top, #fff9ea, transparent 65%), #f
   .museum-intro h1, .room-title h1 { font-size: clamp(2rem,5vw,4.4rem); }
   .room-title { padding-block: .2rem .6rem; }
 }
+
+body { background: #f2e8d5; }
+.museum { padding-bottom: 2rem; }
+.museum-intro, .room-header {
+  position: relative; isolation: isolate; overflow: hidden;
+  margin-inline: calc(-1 * clamp(1rem,4vw,4rem)); padding: 1rem clamp(1rem,4vw,4rem);
+  color: #fff3d7; background: #283c32 url('./museum/details/silk.webp') repeat center / 200px;
+  border-block: 4px double #ad9060; box-shadow: 0 .25rem .7rem #49311e30;
+}
+.museum-intro::before,.room-header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, transparent,#27392f 34%,#27392f 66%,transparent), url('./museum/details/cornice.webp') center / cover;
+  opacity: .3;
+}
+.museum-intro .gilt-rule,.room-header .dedication,.room-title::after { color: #e8c988; }
+.room-header .room-back { color: #fff2d4; }
+.museum-room { padding-top: 0; }
+.room-guide,.hall-heading { padding-block: .8rem; }
+.lobby-installation { position: relative; padding: clamp(.65rem,1.3vw,1.3rem); background: #27392e url('./museum/details/silk.webp') repeat center / 200px; outline: 1px solid #8c7245; outline-offset: -4px; border: 3px double #ac946c; }
+.cameos { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .8rem; margin: 1rem auto .4rem; }
+.cameos a { text-decoration: none; text-align: center; display: grid; justify-items: center; align-content: center; color: #f3dfb8; }
+.cameo-rim { width: clamp(3.4rem,7vw,6rem); aspect-ratio: 4/5; padding: 4px; border: 3px double #f0d09a; border-radius: 50%; background: linear-gradient(130deg,#c5a76f,#685132 60%,#b99a62); box-shadow: .13rem .23rem .32rem #120e0b80; }
+.cameo-rim img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; border-radius: inherit; filter: sepia(.28) saturate(.8); }
+.cameos a:hover .cameo-rim { outline: 1px solid #e5c183; outline-offset: 3px; }
+.cameo-name { margin-top: .45rem; font: 1.18rem var(--serif); }
+.cameos small { font: italic .84rem/1.25 var(--serif); color:#e1d4b9; }
+@media(min-width: 1050px) {
+  .lobby-installation { display: grid; grid-template-columns: minmax(6.8rem,1fr) minmax(0,5.4fr) minmax(6.8rem,1fr); grid-template-rows: 1fr 1fr; gap: .65rem; }
+  .lobby-installation > .hall-frame { grid-area: 1/2/3/3; width:100%; align-self:center; }
+  .cameos { display: contents; }
+  .cameos a:nth-child(1) { grid-area: 1/1; } .cameos a:nth-child(2) { grid-area: 2/1; }
+  .cameos a:nth-child(3) { grid-area: 1/3; } .cameos a:nth-child(4) { grid-area: 2/3; }
+}
+.folio { background: linear-gradient(90deg,#e9dac0,#fff7e5 5%,#f4e8ce 48%,#d8c6a7 50%,#f4e7cb 52%,#fff7e4 95%,#e8d9be); border: 4px double #ad9064; box-shadow: 0 4px 0 -1px #dac9a7,0 7px 0 -1px #86694a,0 .8rem 1.5rem #40250e26; margin: 2rem auto 1rem; max-width: 62rem; padding: 1rem clamp(.6rem,2vw,2rem) 1.3rem; }
+.folio h2 { text-align:center; margin:0 0 1rem; color:#5b422a; font: italic 1.7rem var(--serif); }
+.folio-leaves { display:flex; justify-content:center; gap:clamp(.6rem,2vw,2rem); }
+.folio-leaves button { flex:1; max-width:13rem; min-width:0; border:0; padding:0; background:none; color:#46301d; cursor:zoom-in; font: 1rem/1.25 var(--serif); }
+.folio-mount { display:grid; place-items:center; height:clamp(5rem,11vw,9rem); margin-bottom:.65rem; background:#e4d6bb; border: 1px solid #c4b28f; padding:.4rem; box-shadow:inset 0 1px 4px #92794d33; }
+.folio-mount img { max-height:100%; max-width:100%; min-height:0; object-fit:contain; filter:var(--print-grade); box-shadow:1px 2px 3px #705d4266; }
+@media(max-width:600px) {
+  .cameos { gap:.25rem; } .cameos small { display:none; } .cameo-name { font-size:.95rem; }
+  .folio-leaves { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .folio-mount { height:7rem; }
+}
