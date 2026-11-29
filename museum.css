@@ -116,17 +116,7 @@ h1 {
 .door:focus-visible { outline-color: #fff1bf; outline-offset: 0; }
 .door:is(:hover, :focus-visible, :active) { box-shadow: inset 0 0 34px #ffdc8a50; }
 
-.door-engraving {
-  position: absolute;
-  inset-block-start: 14.6%;
-  inset-inline-start: 50%;
-  transform: translate(-50%, -50%) scaleX(.88);
-  color: #382414;
-  font: 600 clamp(.72rem, 1.65cqw, 1.4rem)/1 var(--serif);
-  text-shadow: 0 1px 0 #ffebb79c;
-  white-space: nowrap;
-  pointer-events: none;
-}
+
 
 @media (max-width: 780px) {
   .museum-intro { padding-block-start: 1.8rem; }
@@ -311,7 +301,7 @@ body { background: radial-gradient(ellipse at top, #fff9ea, transparent 65%), #f
 @media (max-width: 650px) {
   .hall-world { width: 117%; margin-left: -8.5%; }
   .room-world { width: 164%; margin-left: -32%; }
-  .door-engraving { font-size: max(9px,1.7cqw); }
+  
   .exhibit-pair { grid-template-columns: 1fr; gap: .8rem; }
   .exhibit-stage { height: min(44svh,24rem); }
   .exhibit-label p:last-child { font-size: 1rem; }
@@ -374,16 +364,7 @@ body { background: #f2e8d5; }
 /* Crop the architectural scene and its door links in the same coordinate space. */
 .lobby-installation .hall-world { width: 126%; margin: -9% 0 -11% -13%; }
 .lobby-installation > .hall-frame { max-width: 100%; }
-.door-engraving {
-  transform: translate(-50%, -50%);
-  padding: .12em .24em .16em;
-  border: 1px solid #805927;
-  border-radius: .12em;
-  background: linear-gradient(110deg,#b78c4d,#e6c58c 24%,#f2d9a4 48%,#c59b5e 91%);
-  box-shadow: inset 0 0 0 1px #ead2a1, 0 .075em .13em #37220f;
-  color: #39220f;
-  font-size: 2.15cqw;
-}
+
 @media (max-width: 650px) {
   .lobby-installation .hall-world { width: 100%; margin: 0; }
   .hall-camera { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px; background: #876d49; }
@@ -391,13 +372,40 @@ body { background: #f2e8d5; }
   .hall-camera .door {
     position: relative; inset: auto; transform: none; width: 100%; height: auto;
     aspect-ratio: .60; border-radius: 0;
-    background-image: url('./museum/palace-hall-engraving.webp');
-    background-size: 550% auto; background-position: var(--crop-x) 63%;
+    overflow: hidden;
   }
-  .door[data-door="mama"] { --crop-x: 14.56%; }
-  .door[data-door="katya"] { --crop-x: 38.88%; }
-  .door[data-door="babushka-tanya"] { --crop-x: 61.98%; }
-  .door[data-door="babushka-valya"] { --crop-x: 86.42%; }
-  .door-engraving { inset-block-start: 18.9%; font-size: clamp(14px,5.2cqw,24px); }
+  
   .hall-world[data-zoomed="true"] .hall-camera { transform: none; }
+}
+
+.hall-master { position: absolute; pointer-events: none; }
+.brass-lettering { font: 600 25px Georgia, "Times New Roman", serif; text-anchor: middle; letter-spacing: -.4px; }
+.mobile-portal { display: none; }
+@media (max-width: 650px) {
+  .mobile-portal { display: block; width: 100%; height: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lobby-view:not([hidden]) { animation: foyer-return .48s ease-out both; }
+  .door[data-entering="true"] .mobile-portal { animation: cross-threshold .56s cubic-bezier(.4,0,.8,.4) both; }
+  .guide-book[open] .guide-pages { animation: unfold-guide .44s ease-out both; transform-origin: 12% 50%; }
+  .cameo-rim, .folio-mount, .guide-pages a, .guide-button { transition: transform .24s ease, filter .24s ease; }
+  .cameos a:is(:hover,:focus-visible) .cameo-rim { transform: translateY(-3px) rotate(-2deg); filter: brightness(1.09); }
+  .folio-leaves button:is(:hover,:focus-visible) .folio-mount { transform: perspective(600px) rotateX(4deg) translateY(-3px); }
+  .guide-pages a:is(:hover,:focus-visible) { transform: translateY(-2px); }
+  .guide-button:active, .exhibit-turn button:active { transform: translateY(1px); }
+  .portrait-frame .carved-frame { transition: filter .24s; }
+  .portrait-frame:is(:hover,:focus-visible) .carved-frame { filter: var(--frame-grade) brightness(1.12); }
+  .exhibit-pair { --entry-x: 0px; --entry-angle: 0deg; animation: approach-print .44s ease-out both; }
+  .exhibit-pair[data-turn="next"] { --entry-x: 20px; --entry-angle: -4deg; }
+  .exhibit-pair[data-turn="previous"] { --entry-x: -20px; --entry-angle: 4deg; }
+  .exhibit-label { animation: read-label .5s ease-out both; }
+  .photo-dialog::backdrop { animation: gallery-dim .32s ease-out; }
+  .photo-dialog, .guide-book { transition: opacity .18s, display .18s allow-discrete, overlay .18s allow-discrete; }
+  .photo-dialog:not([open]), .guide-book:not([open]) { opacity: 0; pointer-events: none; }
+  @keyframes cross-threshold { to { transform: scale(1.32); filter: brightness(.69); } }
+  @keyframes foyer-return { from { opacity: .4; transform: translateY(4px); } }
+  @keyframes unfold-guide { from { opacity: .4; transform: perspective(800px) rotateY(-8deg); } }
+  @keyframes approach-print { from { opacity: .2; transform: perspective(850px) translateX(var(--entry-x)) rotateY(var(--entry-angle)) scale(.96); } }
+  @keyframes read-label { from { opacity: 0; transform: translateY(7px); } }
+  @keyframes gallery-dim { from { background: transparent; } }
 }
