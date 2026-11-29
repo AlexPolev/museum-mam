@@ -370,3 +370,34 @@ body { background: #f2e8d5; }
   .folio-leaves { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
   .folio-mount { height:7rem; }
 }
+
+/* Crop the architectural scene and its door links in the same coordinate space. */
+.lobby-installation .hall-world { width: 126%; margin: -9% 0 -11% -13%; }
+.lobby-installation > .hall-frame { max-width: 100%; }
+.door-engraving {
+  transform: translate(-50%, -50%);
+  padding: .12em .24em .16em;
+  border: 1px solid #805927;
+  border-radius: .12em;
+  background: linear-gradient(110deg,#b78c4d,#e6c58c 24%,#f2d9a4 48%,#c59b5e 91%);
+  box-shadow: inset 0 0 0 1px #ead2a1, 0 .075em .13em #37220f;
+  color: #39220f;
+  font-size: 2.15cqw;
+}
+@media (max-width: 650px) {
+  .lobby-installation .hall-world { width: 100%; margin: 0; }
+  .hall-camera { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px; background: #876d49; }
+  .hall-art { display: none; }
+  .hall-camera .door {
+    position: relative; inset: auto; transform: none; width: 100%; height: auto;
+    aspect-ratio: .60; border-radius: 0;
+    background-image: url('./museum/palace-hall-engraving.webp');
+    background-size: 550% auto; background-position: var(--crop-x) 63%;
+  }
+  .door[data-door="mama"] { --crop-x: 14.56%; }
+  .door[data-door="katya"] { --crop-x: 38.88%; }
+  .door[data-door="babushka-tanya"] { --crop-x: 61.98%; }
+  .door[data-door="babushka-valya"] { --crop-x: 86.42%; }
+  .door-engraving { inset-block-start: 18.9%; font-size: clamp(14px,5.2cqw,24px); }
+  .hall-world[data-zoomed="true"] .hall-camera { transform: none; }
+}
